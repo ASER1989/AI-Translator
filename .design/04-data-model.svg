@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">AI Translator 桌面端数据模型</title>
+  <desc id="desc">展示 TranslationContent、QueryHistory、TTSCache、Vocabulary、VocabularyStats 与 LearningDetails 六个数据实体的字段、关系、Hash 去重和清理策略。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EEF3FA"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#312E81"/>
+      <stop offset="1" stop-color="#4338CA"/>
+    </linearGradient>
+    <filter id="shadow" x="-12%" y="-12%" width="124%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#26356B" flood-opacity="0.09"/>
+    </filter>
+    <filter id="shadowSoft" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#26356B" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#63738F"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#6D47BE"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 1.8px; fill: #4A43C7; }
+      .title { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+      .subtitle { font-size: 15px; fill: #5A677D; }
+      .entity-title { font-size: 17px; font-weight: 800; fill: #FFFFFF; }
+      .entity-role { font-size: 10px; font-weight: 800; letter-spacing: .7px; fill: #E5E7FF; }
+      .field { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; fill: #334155; }
+      .type { font-family: "SFMono-Regular", Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #75839B; }
+      .note { font-size: 11px; fill: #65738B; }
+      .card-title { font-size: 15px; font-weight: 800; fill: #172033; }
+      .card-body { font-size: 12px; fill: #58657C; }
+      .card-meta { font-size: 10.5px; font-weight: 700; fill: #70809D; letter-spacing: .3px; }
+      .tag { font-size: 10px; font-weight: 800; letter-spacing: .7px; }
+      .white { fill: #FFFFFF; }
+      .white-soft { fill: #E4E7FF; }
+      .rel { fill: none; stroke: #63738F; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .rel-amber { fill: none; stroke: #D97706; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 7 7; }
+      .rel-purple { fill: none; stroke: #6D47BE; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 6; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1492" cy="68" r="142" fill="#DEE3FF" opacity="0.55"/>
+  <circle cx="1532" cy="905" r="140" fill="#E4F3FF" opacity="0.56"/>
+
+  <!-- Header -->
+  <rect x="56" y="42" width="166" height="30" rx="15" fill="#EAE8FF"/>
+  <text x="139" y="62" text-anchor="middle" class="eyebrow">MODEL / 04</text>
+  <text x="56" y="105" class="title">桌面端数据模型</text>
+  <text x="56" y="134" class="subtitle">内容、查询行为、词汇统计与语音缓存分离，避免完整 AI 响应重复存储</text>
+
+  <rect x="1248" y="44" width="296" height="78" rx="22" fill="url(#hero)" filter="url(#shadowSoft)"/>
+  <text x="1272" y="76" class="tag white-soft">CONTENT ≠ BEHAVIOR ≠ AGGREGATE</text>
+  <text x="1272" y="102" font-size="18" font-weight="800" class="white">核心原则：按职责拆表</text>
+
+  <!-- ER panel -->
+  <rect x="48" y="154" width="1504" height="620" rx="24" fill="#FFFFFF" stroke="#D8E1EF" stroke-width="1.4" filter="url(#shadow)"/>
+
+  <!-- Entities: top row -->
+  <rect x="78" y="220" width="420" height="210" rx="18" fill="#F9FBFF" stroke="#D7E1F0" stroke-width="1.4" filter="url(#shadowSoft)"/>
+  <path d="M96 220 H480 Q498 220 498 238 V266 H78 V238 Q78 220 96 220 Z" fill="#3B67FF"/>
+  <text x="98" y="246" class="entity-title">TranslationContent</text>
+  <text x="478" y="246" text-anchor="end" class="entity-role">CONTENT</text>
+  <text x="98" y="293" class="field">id</text><text x="478" y="293" text-anchor="end" class="type">PK · UUID</text>
+  <text x="98" y="316" class="field">content_hash</text><text x="478" y="316" text-anchor="end" class="type">UK · STRING</text>
+  <text x="98" y="339" class="field">source_text</text><text x="478" y="339" text-anchor="end" class="type">TEXT</text>
+  <text x="98" y="362" class="field">translated_text</text><text x="478" y="362" text-anchor="end" class="type">TEXT</text>
+  <text x="98" y="385" class="field">language_pair</text><text x="478" y="385" text-anchor="end" class="type">STRING</text>
+  <text x="98" y="408" class="field">model_config_hash · prompt_version</text><text x="478" y="408" text-anchor="end" class="type">STRING</text>
+
+  <rect x="590" y="220" width="420" height="210" rx="18" fill="#F9FBFF" stroke="#D7E1F0" stroke-width="1.4" filter="url(#shadowSoft)"/>
+  <path d="M608 220 H992 Q1010 220 1010 238 V266 H590 V238 Q590 220 608 220 Z" fill="#0E9F9A"/>
+  <text x="610" y="246" class="entity-title">QueryHistory</text>
+  <text x="990" y="246" text-anchor="end" class="entity-role">BEHAVIOR</text>
+  <text x="610" y="293" class="field">id</text><text x="990" y="293" text-anchor="end" class="type">PK · UUID</text>
+  <text x="610" y="316" class="field">content_id</text><text x="990" y="316" text-anchor="end" class="type">FK · UUID</text>
+  <text x="610" y="339" class="field">queried_at</text><text x="990" y="339" text-anchor="end" class="type">DATETIME · IDX</text>
+  <text x="610" y="362" class="field">language_pair</text><text x="990" y="362" text-anchor="end" class="type">STRING</text>
+  <rect x="610" y="381" width="380" height="32" rx="10" fill="#EAF8F6"/>
+  <text x="800" y="402" text-anchor="middle" class="note" fill="#087E79">只记录“何时查了什么”，不复制完整 AI 响应</text>
+
+  <rect x="1102" y="220" width="420" height="210" rx="18" fill="#F9FBFF" stroke="#D7E1F0" stroke-width="1.4" filter="url(#shadowSoft)"/>
+  <path d="M1120 220 H1504 Q1522 220 1522 238 V266 H1102 V238 Q1102 220 1120 220 Z" fill="#EC4899"/>
+  <text x="1122" y="246" class="entity-title">TTSCache</text>
+  <text x="1502" y="246" text-anchor="end" class="entity-role">MEDIA CACHE</text>
+  <text x="1122" y="293" class="field">id</text><text x="1502" y="293" text-anchor="end" class="type">PK · UUID</text>
+  <text x="1122" y="316" class="field">cache_hash</text><text x="1502" y="316" text-anchor="end" class="type">UK · STRING</text>
+  <text x="1122" y="339" class="field">audio_path</text><text x="1502" y="339" text-anchor="end" class="type">STRING</text>
+  <text x="1122" y="362" class="field">mime_type</text><text x="1502" y="362" text-anchor="end" class="type">STRING</text>
+  <text x="1122" y="385" class="field">expires_at</text><text x="1502" y="385" text-anchor="end" class="type">DATETIME</text>
+  <text x="1122" y="408" class="field">last_accessed_at</text><text x="1502" y="408" text-anchor="end" class="type">DATETIME</text>
+
+  <!-- Entities: bottom row -->
+  <rect x="78" y="525" width="420" height="210" rx="18" fill="#F9FBFF" stroke="#D7E1F0" stroke-width="1.4" filter="url(#shadowSoft)"/>
+  <path d="M96 525 H480 Q498 525 498 543 V571 H78 V543 Q78 525 96 525 Z" fill="#7C3AED"/>
+  <text x="98" y="551" class="entity-title">Vocabulary</text>
+  <text x="478" y="551" text-anchor="end" class="entity-role">LEXICAL IDENTITY</text>
+  <text x="98" y="598" class="field">id</text><text x="478" y="598" text-anchor="end" class="type">PK · UUID</text>
+  <text x="98" y="621" class="field">lemma</text><text x="478" y="621" text-anchor="end" class="type">STRING</text>
+  <text x="98" y="644" class="field">language</text><text x="478" y="644" text-anchor="end" class="type">STRING</text>
+  <text x="98" y="667" class="field">original_forms</text><text x="478" y="667" text-anchor="end" class="type">TEXT</text>
+  <text x="98" y="690" class="field">created_at</text><text x="478" y="690" text-anchor="end" class="type">DATETIME</text>
+  <text x="98" y="716" class="note">保留原始词形，统计使用归一化词形</text>
+
+  <rect x="590" y="525" width="420" height="210" rx="18" fill="#F9FBFF" stroke="#D7E1F0" stroke-width="1.4" filter="url(#shadowSoft)"/>
+  <path d="M608 525 H992 Q1010 525 1010 543 V571 H590 V543 Q590 525 608 525 Z" fill="#F59E0B"/>
+  <text x="610" y="551" class="entity-title">VocabularyStats</text>
+  <text x="990" y="551" text-anchor="end" class="entity-role">AGGREGATE</text>
+  <text x="610" y="598" class="field">word_id</text><text x="990" y="598" text-anchor="end" class="type">FK · UUID</text>
+  <text x="610" y="621" class="field">query_count</text><text x="990" y="621" text-anchor="end" class="type">INTEGER</text>
+  <text x="610" y="644" class="field">last_queried_at</text><text x="990" y="644" text-anchor="end" class="type">DATETIME</text>
+  <text x="610" y="667" class="field">window_started_at</text><text x="990" y="667" text-anchor="end" class="type">DATETIME</text>
+  <rect x="610" y="687" width="380" height="28" rx="10" fill="#FFF5DE"/>
+  <text x="800" y="706" text-anchor="middle" class="note" fill="#9B6207">增量更新，避免每次查询全量重算</text>
+
+  <rect x="1102" y="525" width="420" height="210" rx="18" fill="#F9FBFF" stroke="#D7E1F0" stroke-width="1.4" filter="url(#shadowSoft)"/>
+  <path d="M1120 525 H1504 Q1522 525 1522 543 V571 H1102 V543 Q1102 525 1120 525 Z" fill="#0EA5E9"/>
+  <text x="1122" y="551" class="entity-title">LearningDetails</text>
+  <text x="1502" y="551" text-anchor="end" class="entity-role">WORD-LEVEL REUSE</text>
+  <text x="1122" y="598" class="field">word_id</text><text x="1502" y="598" text-anchor="end" class="type">FK · UUID</text>
+  <text x="1122" y="621" class="field">pronunciation</text><text x="1502" y="621" text-anchor="end" class="type">TEXT / JSON</text>
+  <text x="1122" y="644" class="field">etymology</text><text x="1502" y="644" text-anchor="end" class="type">TEXT</text>
+  <text x="1122" y="667" class="field">examples_json</text><text x="1502" y="667" text-anchor="end" class="type">JSON</text>
+  <text x="1122" y="690" class="field">updated_at</text><text x="1502" y="690" text-anchor="end" class="type">DATETIME</text>
+  <text x="1122" y="716" class="note">发音、词源与例句按词复用</text>
+
+  <!-- Relationships -->
+  <path d="M288 220 V196 H1312 V220" class="rel" marker-end="url(#arrow)"/>
+  <rect x="694" y="181" width="212" height="28" rx="14" fill="#FFFFFF" stroke="#DCE4F0"/>
+  <text x="800" y="200" text-anchor="middle" class="card-meta">1 : 0..* · TTSCache caches</text>
+
+  <path d="M498 326 H590" class="rel" marker-end="url(#arrow)"/>
+  <rect x="512" y="298" width="64" height="24" rx="12" fill="#FFFFFF" stroke="#DCE4F0"/>
+  <text x="544" y="314" text-anchor="middle" class="card-meta">1 : N</text>
+
+  <path d="M288 430 V525" class="rel-amber" marker-end="url(#arrowAmber)"/>
+  <rect x="190" y="464" width="196" height="30" rx="15" fill="#FFF7E8" stroke="#F0D59F"/>
+  <text x="288" y="484" text-anchor="middle" class="card-meta" fill="#A16207">extracts · N:N 需关联表</text>
+
+  <path d="M498 630 H590" class="rel" marker-end="url(#arrow)"/>
+  <rect x="500" y="600" width="88" height="24" rx="12" fill="#FFFFFF" stroke="#DCE4F0"/>
+  <text x="544" y="616" text-anchor="middle" class="card-meta">1 : 0..*</text>
+
+  <path d="M288 735 V753 H1312 V735" class="rel-purple" marker-end="url(#arrowPurple)"/>
+  <rect x="706" y="739" width="188" height="28" rx="14" fill="#FFFFFF" stroke="#E0D7F6"/>
+  <text x="800" y="758" text-anchor="middle" class="card-meta" fill="#6540B0">1 : 0..* · has</text>
+
+  <!-- Notes -->
+  <rect x="48" y="790" width="1504" height="164" rx="22" fill="#FFFFFF" stroke="#D8E1EF" stroke-width="1.4" filter="url(#shadowSoft)"/>
+  <rect x="70" y="808" width="460" height="128" rx="16" fill="#F8FAFD" stroke="#DFE7F1"/>
+  <rect x="90" y="826" width="30" height="26" rx="9" fill="#3B67FF"/>
+  <text x="105" y="844" text-anchor="middle" font-size="11px" font-weight="900" class="white">01</text>
+  <text x="132" y="844" class="card-title">核心分离</text>
+  <text x="90" y="874" class="card-body">内容 / 行为 / 统计 / 媒体各自拥有数据边界。</text>
+  <text x="90" y="896" class="card-body">同一内容可被多次查询引用，查询行为不去重。</text>
+  <text x="90" y="918" class="card-meta">CORE RULE · QUERY HISTORY REFERENCES CONTENT</text>
+
+  <rect x="550" y="808" width="460" height="128" rx="16" fill="#F8FAFD" stroke="#DFE7F1"/>
+  <rect x="570" y="826" width="30" height="26" rx="9" fill="#0E9F9A"/>
+  <text x="585" y="844" text-anchor="middle" font-size="11px" font-weight="900" class="white">02</text>
+  <text x="612" y="844" class="card-title">HASH 设计</text>
+  <text x="570" y="874" class="card-body">content_hash：文本 + 语言 + 模型配置 + Prompt 版本</text>
+  <text x="570" y="896" class="card-body">cache_hash：文本 + 语言 + Provider / 音色 / 语速 / 格式</text>
+  <text x="570" y="918" class="card-meta">CONTEXT FINGERPRINT 是否进入 HASH：待确认</text>
+
+  <rect x="1030" y="808" width="500" height="128" rx="16" fill="#F8FAFD" stroke="#DFE7F1"/>
+  <rect x="1050" y="826" width="30" height="26" rx="9" fill="#EC4899"/>
+  <text x="1065" y="844" text-anchor="middle" font-size="11px" font-weight="900" class="white">03</text>
+  <text x="1092" y="844" class="card-title">清理与容量</text>
+  <text x="1050" y="874" class="card-body">历史保留期 / 翻译缓存 TTL + LRU / TTS 按时间与大小清理</text>
+  <text x="1050" y="896" class="card-body">一键清理、最大缓存空间、孤立内容与音频回收</text>
+  <text x="1050" y="918" class="card-meta" fill="#A16207">Vocabulary ↔ TranslationContent 物理关联待确认</text>
+
+  <text x="1544" y="982" text-anchor="end" class="card-meta">AI TRANSLATOR · DESKTOP DATA MODEL · 04</text>
+</svg>

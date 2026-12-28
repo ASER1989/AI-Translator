@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">AI Translator 上下文与网页处理链路</title>
+  <desc id="desc">上半部分展示划词翻译的分层上下文提取与预算裁剪，下半部分展示网页正文提取、分块、分批处理、合并与展示，并列出动态页面和 DOM 边界策略。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7FAFC"/>
+      <stop offset="1" stop-color="#EDF4FA"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F3D4A"/>
+      <stop offset="1" stop-color="#0C5B65"/>
+    </linearGradient>
+    <filter id="shadow" x="-12%" y="-12%" width="124%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#153F58" flood-opacity="0.09"/>
+    </filter>
+    <filter id="shadowSoft" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#153F58" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#637893"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#3B67FF"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#0E9F9A"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 1.8px; fill: #0E7F7B; }
+      .title { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+      .subtitle { font-size: 15px; fill: #5A677D; }
+      .lane-title { font-size: 18px; font-weight: 800; fill: #182A42; }
+      .lane-sub { font-size: 13px; fill: #68768B; }
+      .card-title { font-size: 17px; font-weight: 800; fill: #172033; }
+      .card-title-sm { font-size: 14px; font-weight: 800; fill: #172033; }
+      .card-body { font-size: 12px; fill: #58657C; }
+      .card-meta { font-size: 10.5px; font-weight: 700; fill: #70809D; letter-spacing: .3px; }
+      .tag { font-size: 10px; font-weight: 800; letter-spacing: .7px; }
+      .white { fill: #FFFFFF; }
+      .white-soft { fill: #D6F4F1; }
+      .conn { fill: none; stroke: #637893; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .conn-blue { fill: none; stroke: #3B67FF; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .conn-teal { fill: none; stroke: #0E9F9A; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .card { fill: #FFFFFF; stroke: #D8E2EF; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1488" cy="70" r="142" fill="#D8F0F5" opacity="0.58"/>
+  <circle cx="1540" cy="880" r="135" fill="#DCE8FF" opacity="0.48"/>
+
+  <!-- Header -->
+  <rect x="56" y="42" width="226" height="30" rx="15" fill="#E2F4F1"/>
+  <text x="169" y="62" text-anchor="middle" class="eyebrow">PIPELINE / 03</text>
+  <text x="56" y="105" class="title">上下文与网页处理链路</text>
+  <text x="56" y="134" class="subtitle">划词按层级提取上下文；网页正文按结构清理、分块、合并与展示</text>
+
+  <rect x="1252" y="44" width="292" height="78" rx="22" fill="url(#hero)" filter="url(#shadowSoft)"/>
+  <text x="1276" y="76" class="tag white-soft">SELECTION + DOCUMENT · SAFE CONTEXT</text>
+  <text x="1276" y="102" font-size="18" font-weight="800" class="white">目标文本不丢失 · 上下文可控</text>
+
+  <!-- Lane A -->
+  <rect x="48" y="160" width="1504" height="336" rx="24" fill="#FFFFFF" stroke="#D8E2EF" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="72" y="176" width="178" height="28" rx="14" fill="#E9EEFF"/>
+  <text x="161" y="195" text-anchor="middle" class="tag" fill="#345DD8">A / SELECTION</text>
+  <text x="270" y="199" class="lane-title">划线翻译：上下文提取</text>
+  <text x="1528" y="199" text-anchor="end" class="lane-sub">鼠标选择 / 右键菜单 / 快捷键触发</text>
+
+  <!-- Input -->
+  <rect x="76" y="230" width="210" height="190" rx="18" class="card"/>
+  <rect x="96" y="248" width="64" height="22" rx="11" fill="#EDF2FF"/>
+  <text x="128" y="263" text-anchor="middle" class="tag" fill="#345DD8">TARGET</text>
+  <text x="96" y="298" class="card-title">用户选区</text>
+  <text x="96" y="324" class="card-body">Selection API</text>
+  <text x="96" y="346" class="card-body">DOM Range</text>
+  <text x="96" y="376" class="card-body">向上识别段落与容器</text>
+  <text x="96" y="398" class="card-meta">精确保留目标文本位置</text>
+
+  <!-- Context levels -->
+  <rect x="322" y="230" width="724" height="190" rx="18" fill="#F8FAFE" stroke="#D8E2EF"/>
+  <text x="344" y="264" class="card-title">上下文分层</text>
+  <text x="1026" y="264" text-anchor="end" class="card-meta">默认 Level 3 · 必要时扩展 Level 4</text>
+
+  <rect x="344" y="286" width="126" height="112" rx="14" fill="#FFFFFF" stroke="#DCE5F2"/>
+  <rect x="344" y="286" width="126" height="28" rx="14" fill="#EDF2FF"/>
+  <text x="407" y="305" text-anchor="middle" class="tag" fill="#345DD8">LEVEL 1</text>
+  <text x="407" y="342" text-anchor="middle" class="card-title-sm">选中文本</text>
+  <text x="407" y="366" text-anchor="middle" class="card-body">核心翻译目标</text>
+
+  <rect x="482" y="286" width="126" height="112" rx="14" fill="#FFFFFF" stroke="#DCE5F2"/>
+  <rect x="482" y="286" width="126" height="28" rx="14" fill="#EDF2FF"/>
+  <text x="545" y="305" text-anchor="middle" class="tag" fill="#345DD8">LEVEL 2</text>
+  <text x="545" y="342" text-anchor="middle" class="card-title-sm">完整句子</text>
+  <text x="545" y="366" text-anchor="middle" class="card-body">理解句法语义</text>
+
+  <rect x="620" y="286" width="126" height="112" rx="14" fill="#F0F6FF" stroke="#6F91FF" stroke-width="2"/>
+  <rect x="620" y="286" width="126" height="28" rx="14" fill="#3B67FF"/>
+  <text x="683" y="305" text-anchor="middle" class="tag white">LEVEL 3 · 默认</text>
+  <text x="683" y="342" text-anchor="middle" class="card-title-sm">所在段落</text>
+  <text x="683" y="366" text-anchor="middle" class="card-body">上下文关系</text>
+
+  <rect x="758" y="286" width="126" height="112" rx="14" fill="#FFFFFF" stroke="#DCE5F2"/>
+  <rect x="758" y="286" width="126" height="28" rx="14" fill="#EDF2FF"/>
+  <text x="821" y="305" text-anchor="middle" class="tag" fill="#345DD8">LEVEL 4</text>
+  <text x="821" y="342" text-anchor="middle" class="card-title-sm">相邻段落</text>
+  <text x="821" y="366" text-anchor="middle" class="card-body">消除指代歧义</text>
+
+  <rect x="896" y="286" width="128" height="112" rx="14" fill="#FFFFFF" stroke="#DCE5F2"/>
+  <rect x="896" y="286" width="128" height="28" rx="14" fill="#EDF2FF"/>
+  <text x="960" y="305" text-anchor="middle" class="tag" fill="#345DD8">LEVEL 5</text>
+  <text x="960" y="342" text-anchor="middle" class="card-title-sm">标题 + URL</text>
+  <text x="960" y="366" text-anchor="middle" class="card-body">主题与领域背景</text>
+
+  <!-- Budget -->
+  <rect x="1080" y="230" width="180" height="190" rx="18" class="card"/>
+  <text x="1100" y="264" class="card-title">预算裁剪</text>
+  <circle cx="1107" cy="292" r="4" fill="#0E9F9A"/>
+  <text x="1118" y="297" class="card-body">Token limit</text>
+  <circle cx="1107" cy="322" r="4" fill="#0E9F9A"/>
+  <text x="1118" y="327" class="card-body">去重与优先级</text>
+  <circle cx="1107" cy="352" r="4" fill="#0E9F9A"/>
+  <text x="1118" y="357" class="card-body">目标文本标记</text>
+  <circle cx="1107" cy="382" r="4" fill="#0E9F9A"/>
+  <text x="1118" y="387" class="card-body">隐私开关约束</text>
+
+  <!-- Request -->
+  <rect x="1296" y="230" width="228" height="190" rx="18" fill="#172554" stroke="#172554"/>
+  <text x="1318" y="264" font-size="17" font-weight="800" class="white">TranslationRequest</text>
+  <text x="1318" y="298" class="card-meta" fill="#BFD0FF">text</text>
+  <text x="1318" y="320" class="card-meta" fill="#BFD0FF">context.sentence / paragraph</text>
+  <text x="1318" y="342" class="card-meta" fill="#BFD0FF">context.surroundingText</text>
+  <text x="1318" y="364" class="card-meta" fill="#BFD0FF">pageTitle / pageUrl</text>
+  <text x="1318" y="386" class="card-meta" fill="#BFD0FF">sourceLanguage / targetLanguage</text>
+
+  <!-- Lane A arrows and note -->
+  <path d="M286 324 H322" class="conn" marker-end="url(#arrow)"/>
+  <path d="M1046 324 H1080" class="conn" marker-end="url(#arrow)"/>
+  <path d="M1260 324 H1296" class="conn-teal" marker-end="url(#arrowTeal)"/>
+  <rect x="322" y="438" width="1202" height="34" rx="12" fill="#FFF8E9" stroke="#F1DBA8"/>
+  <text x="923" y="460" text-anchor="middle" font-size="12px" font-weight="700" fill="#8A5A08">上下文只用于辅助理解，必须明确要求模型只翻译 text，不得输出整段上下文译文</text>
+
+  <!-- Lane B -->
+  <rect x="48" y="520" width="1504" height="300" rx="24" fill="#FFFFFF" stroke="#D8E2EF" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="72" y="536" width="160" height="28" rx="14" fill="#E2F6F3"/>
+  <text x="152" y="555" text-anchor="middle" class="tag" fill="#087E79">B / WEBPAGE</text>
+  <text x="252" y="559" class="lane-title">网页正文：全文翻译 / 智能总结</text>
+  <text x="1528" y="559" text-anchor="end" class="lane-sub">长文分块处理，避免简单截断</text>
+
+  <!-- 8 stages -->
+  <rect x="91" y="596" width="164" height="108" rx="16" class="card"/>
+  <text x="109" y="622" class="tag" fill="#3B67FF">01</text>
+  <text x="109" y="650" class="card-title-sm">获取当前网页</text>
+  <text x="109" y="675" class="card-body">当前 URL / DOM</text>
+
+  <rect x="270" y="596" width="164" height="108" rx="16" class="card"/>
+  <text x="288" y="622" class="tag" fill="#3B67FF">02</text>
+  <text x="288" y="650" class="card-title-sm">正文提取</text>
+  <text x="288" y="675" class="card-body">标题 / 段落 / 术语</text>
+
+  <rect x="449" y="596" width="164" height="108" rx="16" class="card"/>
+  <text x="467" y="622" class="tag" fill="#3B67FF">03</text>
+  <text x="467" y="650" class="card-title-sm">清理噪音</text>
+  <text x="467" y="675" class="card-body">广告 / 导航 / 无关项</text>
+
+  <rect x="628" y="596" width="164" height="108" rx="16" class="card"/>
+  <text x="646" y="622" class="tag" fill="#3B67FF">04</text>
+  <text x="646" y="650" class="card-title-sm">识别结构</text>
+  <text x="646" y="675" class="card-body">标题层级 / 正文顺序</text>
+
+  <rect x="807" y="596" width="164" height="108" rx="16" class="card"/>
+  <text x="825" y="622" class="tag" fill="#3B67FF">05</text>
+  <text x="825" y="650" class="card-title-sm">语义分块</text>
+  <text x="825" y="675" class="card-body">边界 / 长度 / 重叠</text>
+
+  <rect x="986" y="596" width="164" height="108" rx="16" fill="#F5F0FF" stroke="#CAB8F5"/>
+  <text x="1004" y="622" class="tag" fill="#6D47BE">06</text>
+  <text x="1004" y="650" class="card-title-sm">分批处理</text>
+  <text x="1004" y="675" class="card-body">翻译 / 总结 独立</text>
+
+  <rect x="1165" y="596" width="164" height="108" rx="16" class="card"/>
+  <text x="1183" y="622" class="tag" fill="#3B67FF">07</text>
+  <text x="1183" y="650" class="card-title-sm">合并结果</text>
+  <text x="1183" y="675" class="card-body">顺序 / 结构 / 去重</text>
+
+  <rect x="1344" y="596" width="164" height="108" rx="16" fill="#172554" stroke="#172554"/>
+  <text x="1362" y="622" class="tag" style="fill:#BFD0FF">08</text>
+  <text x="1362" y="650" class="card-title-sm white">展示 / 导出</text>
+  <text x="1362" y="675" class="card-meta" style="fill:#DCE7FF">SIDE PANEL / COPY</text>
+
+  <!-- Stage arrows -->
+  <path d="M255 650 H270" class="conn" marker-end="url(#arrow)"/>
+  <path d="M434 650 H449" class="conn" marker-end="url(#arrow)"/>
+  <path d="M613 650 H628" class="conn" marker-end="url(#arrow)"/>
+  <path d="M792 650 H807" class="conn" marker-end="url(#arrow)"/>
+  <path d="M971 650 H986" class="conn" marker-end="url(#arrow)"/>
+  <path d="M1150 650 H1165" class="conn" marker-end="url(#arrow)"/>
+  <path d="M1329 650 H1344" class="conn" marker-end="url(#arrow)"/>
+
+  <!-- Independent operations -->
+  <rect x="107" y="732" width="684" height="66" rx="16" fill="#F3F7FF" stroke="#D5E0FA"/>
+  <rect x="125" y="750" width="32" height="28" rx="10" fill="#3B67FF"/>
+  <text x="141" y="769" text-anchor="middle" font-size="12px" font-weight="900" class="white">T</text>
+  <text x="172" y="760" class="card-title-sm">全文翻译</text>
+  <text x="172" y="781" class="card-body">独立操作 · 尽量保留标题、段落与原文结构</text>
+
+  <rect x="809" y="732" width="684" height="66" rx="16" fill="#F8F1FF" stroke="#E0D2F7"/>
+  <rect x="827" y="750" width="32" height="28" rx="10" fill="#7C3AED"/>
+  <text x="843" y="769" text-anchor="middle" font-size="12px" font-weight="900" class="white">S</text>
+  <text x="874" y="760" class="card-title-sm">智能总结</text>
+  <text x="874" y="781" class="card-body">独立操作 · 提取核心内容、主要观点与结论</text>
+
+  <!-- Boundary strip -->
+  <rect x="48" y="842" width="1504" height="112" rx="22" fill="#FFFFFF" stroke="#D8E2EF" stroke-width="1.4" filter="url(#shadowSoft)"/>
+  <text x="72" y="870" font-size="14px" font-weight="800" fill="#25334A">运行边界与降级策略</text>
+  <text x="1528" y="870" text-anchor="end" class="card-meta">不能读取或不可靠时不伪造内容</text>
+
+  <rect x="72" y="884" width="278" height="50" rx="14" fill="#F8FAFD" stroke="#E0E7F1"/>
+  <text x="88" y="905" font-size="12px" font-weight="800" fill="#32425B">动态加载</text>
+  <text x="88" y="923" class="card-meta">等待稳定 / 监听结构变化</text>
+  <rect x="366" y="884" width="278" height="50" rx="14" fill="#F8FAFD" stroke="#E0E7F1"/>
+  <text x="382" y="905" font-size="12px" font-weight="800" fill="#32425B">iframe</text>
+  <text x="382" y="923" class="card-meta">权限内读取，否则提示用户</text>
+  <rect x="660" y="884" width="278" height="50" rx="14" fill="#F8FAFD" stroke="#E0E7F1"/>
+  <text x="676" y="905" font-size="12px" font-weight="800" fill="#32425B">Shadow DOM</text>
+  <text x="676" y="923" class="card-meta">递归查询宿主树与开放根</text>
+  <rect x="954" y="884" width="278" height="50" rx="14" fill="#F8FAFD" stroke="#E0E7F1"/>
+  <text x="970" y="905" font-size="12px" font-weight="800" fill="#32425B">付费墙</text>
+  <text x="970" y="923" class="card-meta">只处理用户可见正文</text>
+  <rect x="1248" y="884" width="280" height="50" rx="14" fill="#F8FAFD" stroke="#E0E7F1"/>
+  <text x="1264" y="905" font-size="12px" font-weight="800" fill="#32425B">跨域 CORS</text>
+  <text x="1264" y="923" class="card-meta">由扩展权限或服务边界处理</text>
+
+  <text x="1544" y="982" text-anchor="end" class="card-meta">AI TRANSLATOR · CONTEXT &amp; WEB PIPELINE · 03</text>
+</svg>

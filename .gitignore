@@ -1,0 +1,74 @@
+# Local requirement draft
+需求说明.md
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Multica and local agent state
+.multica/
+.handoff/
+/AGENTS.md
+
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+.yarn/
+.pnp.*
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build, test and framework output
+dist/
+build/
+out/
+release/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.next/
+.nuxt/
+.output/
+.turbo/
+.parcel-cache/
+.vite/
+.cache/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and temporary files
+*.log
+*.pid
+*.pid.lock
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# Editors and tooling
+.idea/
+.vscode/
+*.code-workspace
+.eslintcache
+.stylelintcache
+
+# OS and generic tool garbage
+Thumbs.db
+Desktop.ini
+
+# Product deliverables that must stay trackable:
+# .agent_context/skills/
+# .design/

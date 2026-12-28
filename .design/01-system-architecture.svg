@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">AI Translator 系统总体架构</title>
+  <desc id="desc">浏览器插件、Web 与 Desktop 通过统一 API 连接翻译、上下文、学习、历史、TTS 与配置服务，并通过 Provider 适配层和存储层完成能力支撑。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F9FD"/>
+      <stop offset="1" stop-color="#EDF3FB"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172554"/>
+      <stop offset="1" stop-color="#263B82"/>
+    </linearGradient>
+    <linearGradient id="blueCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F5F8FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadowSoft" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#6E7FA2"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#3B67FF"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#0E9F9A"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 1.8px; fill: #345DD8; }
+      .title { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+      .subtitle { font-size: 15px; fill: #5A677D; }
+      .panel-title { font-size: 17px; font-weight: 800; fill: #1F2A44; }
+      .panel-kicker { font-size: 11px; font-weight: 800; letter-spacing: 1.4px; fill: #7B88A1; }
+      .card-title { font-size: 18px; font-weight: 800; fill: #172033; }
+      .card-title-sm { font-size: 16px; font-weight: 800; fill: #172033; }
+      .card-body { font-size: 13px; fill: #58657C; }
+      .card-meta { font-size: 11px; font-weight: 700; fill: #70809D; letter-spacing: .4px; }
+      .tag { font-size: 11px; font-weight: 800; letter-spacing: .7px; }
+      .white { fill: #FFFFFF; }
+      .white-soft { fill: #DCE7FF; }
+      .mono { font-family: "SFMono-Regular", Consolas, monospace; }
+      .conn { fill: none; stroke: #7B89A8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .conn-blue { fill: none; stroke: #3B67FF; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .conn-teal { fill: none; stroke: #0E9F9A; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 7 7; }
+      .panel { fill: #FFFFFF; stroke: #D9E2F0; stroke-width: 1.5; }
+      .card { fill: url(#blueCard); stroke: #D8E1F0; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1510" cy="80" r="150" fill="#DCE8FF" opacity="0.52"/>
+  <circle cx="1470" cy="20" r="70" fill="#CCFBF1" opacity="0.46"/>
+
+  <!-- Header -->
+  <rect x="56" y="42" width="188" height="30" rx="15" fill="#E7EEFF"/>
+  <text x="150" y="62" text-anchor="middle" class="eyebrow">ARCHITECTURE / 01</text>
+  <text x="56" y="105" class="title">AI Translator 系统总体架构</text>
+  <text x="56" y="134" class="subtitle">统一 API 与共享引擎支撑浏览器插件、Web 与 Desktop 三端</text>
+
+  <rect x="1292" y="44" width="252" height="78" rx="22" fill="url(#hero)" filter="url(#shadowSoft)"/>
+  <text x="1318" y="76" class="tag white-soft">EVOLUTION MAP · V1.0 → V1.3</text>
+  <text x="1318" y="102" font-size="19" font-weight="800" class="white">模块化 · Provider 无关</text>
+
+  <!-- Client Panel -->
+  <rect x="56" y="160" width="300" height="540" rx="24" class="panel" filter="url(#shadowSoft)"/>
+  <text x="80" y="192" class="panel-kicker">01 / EXPERIENCE</text>
+  <text x="80" y="216" class="panel-title">客户端体验层</text>
+
+  <rect x="76" y="242" width="260" height="126" rx="18" class="card"/>
+  <rect x="92" y="258" width="54" height="24" rx="12" fill="#EDF2FF"/>
+  <text x="119" y="275" text-anchor="middle" class="tag" fill="#3B67FF">V1.1</text>
+  <text x="92" y="309" class="card-title">Browser Extension</text>
+  <text x="92" y="336" class="card-body">划词 · 网页翻译 · 总结</text>
+  <text x="92" y="355" class="card-meta">SIDE PANEL / MINIMAL PERMISSIONS</text>
+
+  <rect x="76" y="388" width="260" height="126" rx="18" class="card"/>
+  <rect x="92" y="404" width="54" height="24" rx="12" fill="#E8F8F5"/>
+  <text x="119" y="421" text-anchor="middle" class="tag" fill="#0E8F8A">V1.0</text>
+  <text x="92" y="455" class="card-title">Web Workbench</text>
+  <text x="92" y="482" class="card-body">文本翻译 · 语言学习</text>
+  <text x="92" y="501" class="card-meta">MODEL CONFIG / STREAMING UI</text>
+
+  <rect x="76" y="534" width="260" height="126" rx="18" class="card"/>
+  <rect x="92" y="550" width="54" height="24" rx="12" fill="#F4EDFF"/>
+  <text x="119" y="567" text-anchor="middle" class="tag" fill="#7047C8">V1.2</text>
+  <text x="92" y="601" class="card-title">Electron Desktop</text>
+  <text x="92" y="628" class="card-body">复用 Web · 本地 SQLite</text>
+  <text x="92" y="647" class="card-meta">HISTORY / VOCABULARY ANALYTICS</text>
+
+  <!-- Service Panel -->
+  <rect x="380" y="160" width="730" height="540" rx="24" class="panel" filter="url(#shadow)"/>
+  <text x="404" y="192" class="panel-kicker">02 / SHARED BUSINESS CAPABILITIES</text>
+  <text x="404" y="216" class="panel-title">统一业务服务</text>
+
+  <rect x="404" y="236" width="682" height="80" rx="18" fill="#172554" filter="url(#shadowSoft)"/>
+  <text x="428" y="270" font-size="19" font-weight="800" class="white">API Gateway</text>
+  <text x="428" y="294" font-size="13" class="white-soft">协议边界 / 路由 / 限流 / 流式响应 / 错误映射</text>
+  <rect x="938" y="258" width="124" height="30" rx="15" fill="#FFFFFF" opacity="0.13"/>
+  <text x="1000" y="278" text-anchor="middle" class="tag white-soft">SHARED ENTRY</text>
+
+  <rect x="404" y="350" width="210" height="116" rx="16" class="card"/>
+  <rect x="404" y="350" width="6" height="116" rx="3" fill="#3B67FF"/>
+  <text x="426" y="384" class="card-title-sm">Translation</text>
+  <text x="426" y="411" class="card-body">翻译编排 · 流式响应</text>
+  <text x="426" y="432" class="card-body">超时 / 重试 / 结果校验</text>
+
+  <rect x="632" y="350" width="210" height="116" rx="16" class="card"/>
+  <rect x="632" y="350" width="6" height="116" rx="3" fill="#0E9F9A"/>
+  <text x="654" y="384" class="card-title-sm">Context</text>
+  <text x="654" y="411" class="card-body">选区 Level 1–5</text>
+  <text x="654" y="432" class="card-body">正文提取 / 分块裁剪</text>
+
+  <rect x="860" y="350" width="226" height="116" rx="16" class="card"/>
+  <rect x="860" y="350" width="6" height="116" rx="3" fill="#7C3AED"/>
+  <text x="882" y="384" class="card-title-sm">Learning</text>
+  <text x="882" y="411" class="card-body">IPA / 拼音 · 词源 · 例句</text>
+  <text x="882" y="432" class="card-body">专业数据源优先 / 按需加载</text>
+
+  <rect x="404" y="490" width="210" height="100" rx="16" class="card"/>
+  <rect x="404" y="490" width="6" height="100" rx="3" fill="#F59E0B"/>
+  <text x="426" y="523" class="card-title-sm">History</text>
+  <text x="426" y="549" class="card-body">记录 / 搜索 / 导出</text>
+  <text x="426" y="570" class="card-body">保留期与删除策略</text>
+
+  <rect x="632" y="490" width="210" height="100" rx="16" class="card"/>
+  <rect x="632" y="490" width="6" height="100" rx="3" fill="#EC4899"/>
+  <text x="654" y="523" class="card-title-sm">Speech / TTS</text>
+  <text x="654" y="549" class="card-body">AI / 原生降级</text>
+  <text x="654" y="570" class="card-body">播放控制与缓存</text>
+
+  <rect x="860" y="490" width="226" height="100" rx="16" class="card"/>
+  <rect x="860" y="490" width="6" height="100" rx="3" fill="#0EA5E9"/>
+  <text x="882" y="523" class="card-title-sm">Configuration</text>
+  <text x="882" y="549" class="card-body">模型 / 翻译 / 桌面配置</text>
+  <text x="882" y="570" class="card-body">多配置管理与连接测试</text>
+
+  <rect x="404" y="618" width="682" height="58" rx="16" fill="#EEF4FF" stroke="#D5E1FC"/>
+  <text x="428" y="642" font-size="13" font-weight="800" fill="#27428C">共享契约与领域边界</text>
+  <text x="428" y="663" class="card-meta">TranslationRequest · TranslationResult · Provider Interface · Hash Rules</text>
+
+  <!-- AI Panel -->
+  <rect x="1134" y="160" width="410" height="540" rx="24" class="panel" filter="url(#shadow)"/>
+  <text x="1158" y="192" class="panel-kicker">03 / ADAPTER BOUNDARY</text>
+  <text x="1158" y="216" class="panel-title">AI 适配层</text>
+
+  <rect x="1158" y="242" width="362" height="132" rx="18" fill="#F8FAFF" stroke="#D8E1F0"/>
+  <rect x="1178" y="260" width="52" height="24" rx="12" fill="#172554"/>
+  <text x="1204" y="277" text-anchor="middle" class="tag white">LLM</text>
+  <text x="1244" y="278" class="card-title-sm">Model Provider</text>
+  <text x="1178" y="312" class="card-body">OpenAI / Anthropic / 自定义适配</text>
+  <text x="1178" y="334" class="card-body">generate() · stream() · cancel()</text>
+  <text x="1178" y="355" class="card-meta">能力声明 / 错误映射 / 用量观测</text>
+
+  <rect x="1158" y="392" width="362" height="102" rx="18" fill="#F8FAFF" stroke="#D8E1F0"/>
+  <text x="1178" y="424" class="card-title-sm">Prompt Manager</text>
+  <text x="1178" y="450" class="card-body">版本化模板 · 输出 Schema · 上下文优先级</text>
+  <text x="1178" y="471" class="card-meta">目标文本标记 / JSON 校验 / 回归基线</text>
+
+  <rect x="1158" y="512" width="362" height="116" rx="18" fill="#F8FAFF" stroke="#D8E1F0"/>
+  <text x="1178" y="544" class="card-title-sm">TTS Provider</text>
+  <text x="1178" y="570" class="card-body">AI TTS → 浏览器 SpeechSynthesis 降级</text>
+  <text x="1178" y="592" class="card-body">音色 / 语速 / 缓存键</text>
+  <text x="1178" y="613" class="card-meta">策略 Q6 · 待确认</text>
+
+  <rect x="1158" y="650" width="362" height="34" rx="12" fill="#EDF7F5" stroke="#CDEBE7"/>
+  <text x="1339" y="672" text-anchor="middle" class="card-meta" fill="#087E79">建议：外部词典 / 拼音 / IPA 数据源</text>
+
+  <!-- Connections -->
+  <path d="M336 306 C358 306 378 272 404 272" class="conn-blue" marker-end="url(#arrowBlue)"/>
+  <path d="M336 451 C358 451 378 280 404 280" class="conn-blue" marker-end="url(#arrowBlue)"/>
+  <path d="M336 597 C358 597 378 288 404 288" class="conn-blue" marker-end="url(#arrowBlue)"/>
+
+  <path d="M745 316 V332 H509 V350" class="conn" marker-end="url(#arrow)"/>
+  <path d="M745 332 H737 V350" class="conn" marker-end="url(#arrow)"/>
+  <path d="M745 332 H973 V350" class="conn" marker-end="url(#arrow)"/>
+
+  <path d="M1070 388 H1104 V308 H1158" class="conn" marker-end="url(#arrow)"/>
+  <path d="M1086 520 H1118 V432 H1158" class="conn" marker-end="url(#arrow)"/>
+  <path d="M1070 541 H1158" class="conn" marker-end="url(#arrow)"/>
+
+  <rect x="1082" y="374" width="72" height="24" rx="12" fill="#FFFFFF" stroke="#DCE3EF"/>
+  <text x="1118" y="390" text-anchor="middle" font-size="10px" font-weight="800" fill="#65738E">UNIFIED</text>
+
+  <!-- Storage -->
+  <rect x="56" y="730" width="1488" height="195" rx="24" class="panel" filter="url(#shadowSoft)"/>
+  <text x="80" y="764" class="panel-kicker">04 / PERSISTENCE &amp; CACHE</text>
+  <text x="80" y="789" class="panel-title">数据存储</text>
+  <text x="176" y="789" class="subtitle" font-size="13">按服务边界访问，不作跨模块事实复制</text>
+
+  <rect x="82" y="808" width="320" height="92" rx="16" class="card"/>
+  <text x="104" y="840" class="card-title-sm">PostgreSQL</text>
+  <text x="104" y="865" class="card-body">服务端业务与配置数据</text>
+  <text x="104" y="884" class="card-meta">服务端事实源 · 账号策略待确认</text>
+
+  <rect x="454" y="808" width="320" height="92" rx="16" class="card"/>
+  <text x="476" y="840" class="card-title-sm">SQLite · Desktop</text>
+  <text x="476" y="865" class="card-body">查询历史、内容、统计、缓存</text>
+  <text x="476" y="884" class="card-meta">LOCAL-FIRST · 可导出 / 清理</text>
+
+  <rect x="826" y="808" width="320" height="92" rx="16" class="card"/>
+  <text x="848" y="840" class="card-title-sm">Redis</text>
+  <text x="848" y="865" class="card-body">可重建翻译缓存与限流状态</text>
+  <text x="848" y="884" class="card-meta">非唯一事实源 · TTL</text>
+
+  <rect x="1198" y="808" width="320" height="92" rx="16" class="card"/>
+  <text x="1220" y="840" class="card-title-sm">Object Storage</text>
+  <text x="1220" y="865" class="card-body">TTS 音频等二进制产物</text>
+  <text x="1220" y="884" class="card-meta">HASH KEY · TTL / CAPACITY</text>
+
+  <!-- Service to storage -->
+  <path d="M745 700 V746" class="conn" marker-end="url(#arrow)"/>
+  <rect x="780" y="712" width="166" height="28" rx="14" fill="#FFFFFF" stroke="#DCE3EF"/>
+  <text x="863" y="731" text-anchor="middle" font-size="11px" font-weight="800" fill="#65738E">SERVICE-BOUNDED ACCESS</text>
+
+  <!-- Desktop local route -->
+  <path d="M206 700 V748 H614 V808" class="conn-teal" marker-end="url(#arrowTeal)"/>
+  <rect x="292" y="736" width="150" height="24" rx="12" fill="#E7F7F5"/>
+  <text x="367" y="752" text-anchor="middle" font-size="10px" font-weight="800" fill="#087E79">DESKTOP LOCAL DATA</text>
+
+  <!-- Footer -->
+  <line x1="56" y1="950" x2="1544" y2="950" stroke="#CFD9E9" stroke-width="1"/>
+  <circle cx="68" cy="972" r="5" fill="#3B67FF"/>
+  <text x="82" y="976" class="card-meta">统一入口 / 共享核心</text>
+  <line x1="250" y1="972" x2="294" y2="972" stroke="#0E9F9A" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="306" y="976" class="card-meta">本地或预留链路</text>
+  <text x="1544" y="976" text-anchor="end" class="card-meta">AI TRANSLATOR · TARGET ARCHITECTURE · 01</text>
+</svg>
