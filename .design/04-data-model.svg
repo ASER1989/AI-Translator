@@ -168,8 +168,8 @@
   <text x="585" y="844" text-anchor="middle" font-size="11px" font-weight="900" class="white">02</text>
   <text x="612" y="844" class="card-title">HASH 设计</text>
   <text x="570" y="874" class="card-body">content_hash：文本 + 语言 + 模型配置 + Prompt 版本</text>
-  <text x="570" y="896" class="card-body">cache_hash：文本 + 语言 + Provider / 音色 / 语速 / 格式</text>
-  <text x="570" y="918" class="card-meta">CONTEXT FINGERPRINT 是否进入 HASH：待确认</text>
+  <text x="570" y="896" class="card-body">cache_hash：文本 + 语言 + TTS Provider / 音色 / 语速 / 格式</text>
+  <text x="570" y="918" class="card-meta">CONTEXT FINGERPRINT 不进入 V1 HASH；如需引入须升级版本</text>
 
   <rect x="1030" y="808" width="500" height="128" rx="16" fill="#F8FAFD" stroke="#DFE7F1"/>
   <rect x="1050" y="826" width="30" height="26" rx="9" fill="#EC4899"/>
