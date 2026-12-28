@@ -94,7 +94,7 @@
 
   <rect x="965" y="180" width="276" height="194" rx="22" class="card" filter="url(#shadowSoft)"/>
   <text x="1217" y="244" text-anchor="end" class="num">04</text>
-  <text x="991" y="222" class="step">MODEL PROVIDER</text>
+  <text x="991" y="222" class="step">LLM PROVIDER</text>
   <text x="991" y="282" class="card-title">LLM 调用</text>
   <text x="991" y="314" class="card-body">stream() · cancel()</text>
   <text x="991" y="339" class="card-body">timeout · retry · fallback</text>

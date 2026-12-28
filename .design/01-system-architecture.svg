@@ -187,9 +187,15 @@
   <path d="M336 451 C358 451 378 280 404 280" class="conn-blue" marker-end="url(#arrowBlue)"/>
   <path d="M336 597 C358 597 378 288 404 288" class="conn-blue" marker-end="url(#arrowBlue)"/>
 
-  <path d="M745 316 V332 H509 V350" class="conn" marker-end="url(#arrow)"/>
-  <path d="M745 332 H737 V350" class="conn" marker-end="url(#arrow)"/>
-  <path d="M745 332 H973 V350" class="conn" marker-end="url(#arrow)"/>
+  <!-- API Gateway routes to all six business services -->
+  <path d="M745 316 V332" class="conn"/>
+  <path d="M396 332 H973" class="conn"/>
+  <path d="M509 332 V350" class="conn" marker-end="url(#arrow)"/>
+  <path d="M737 332 V350" class="conn" marker-end="url(#arrow)"/>
+  <path d="M973 332 V350" class="conn" marker-end="url(#arrow)"/>
+  <path d="M396 332 V540 H404" class="conn" marker-end="url(#arrow)"/>
+  <path d="M623 332 V540 H632" class="conn" marker-end="url(#arrow)"/>
+  <path d="M851 332 V540 H860" class="conn" marker-end="url(#arrow)"/>
 
   <!-- Service to independent LLM/TTS providers -->
   <path d="M509 466 V474 H1118 V438 H1158" class="conn-blue" marker-end="url(#arrowBlue)"/>
